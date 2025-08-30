@@ -1,0 +1,10 @@
+[
+  { "name": "Kaitlin", "role": "Founder & President", "photo": "member1.jpg" },
+  { "name": "Alyssa", "role": "Vice President", "photo": "member2.jpg" },
+  { "name": "Avi", "role": "Outreach Director", "photo": "member3.jpg" },
+  { "name": "Jillian", "role": "Research & Content Manager", "photo": "member4.jpg" },
+  { "name": "Maira", "role": "Research & Content Manager", "photo": "member5.jpg" },
+  { "name": "Mia", "role": "Social Media & Communications Manager", "photo": "member6.jpg" },
+  { "name": "Prakriti", "role": "Outreach Director", "photo": "member7.jpg" },
+  { "name": "Sophia", "role": "Social Media & Communications Managerr",  "photo": "member8.jpg" }
+]

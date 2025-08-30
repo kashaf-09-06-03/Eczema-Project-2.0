@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="section-title">New project</h2>
+<form method="post" enctype="multipart/form-data">
+  <div class="row">
+    <label><b>Title</b></label>
+    <input name="title" type="text" required>
+  </div>
+  <div class="row">
+    <label><b>Description</b></label>
+    <textarea name="description" required></textarea>
+  </div>
+  <div class="row">
+    <label><b>File</b> (PDF/images/ZIP)</label>
+    <input name="file" type="file" accept=".pdf,.png,.jpg,.jpeg,.gif,.zip" required>
+  </div>
+  <button class="btn btn-primary" type="submit">Upload</button>
+</form>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="section-title">Projects & releases</h2>
+<div class="grid">
+  {% for pr in projects %}
+    <div class="card">
+      <h3>{{ pr.title }}</h3>
+      <p class="meta">{{ pr.created_at.strftime('%b %d, %Y') }}</p>
+      <p>{{ pr.description }}</p>
+      <a class="btn btn-outline" href="{{ url_for('static', filename=pr.file_path) }}" target="_blank">Open</a>
+    </div>
+  {% else %}
+    <div class="card"><p>No projects yet.</p></div>
+  {% endfor %}
+</div>
+{% endblock %}

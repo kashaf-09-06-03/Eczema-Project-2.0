@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EczemaProject</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <link rel="icon" href="{{ url_for('static', filename='images/logo.jpg') }}">
+</head>
+<body>
+<header class="header">
+  <div class="container nav">
+    <a class="logo" href="{{ url_for('main.index') }}">
+      <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="EczemaProject logo">
+      <span>EczemaProject</span>
+    </a>
+    <nav class="nav-links">
+      <a href="{{ url_for('main.index') }}">About</a>
+      <a href="{{ url_for('main.eczema_info') }}">Eczema Info</a>
+      <a href="{{ url_for('main.blogs') }}">Blogs</a>
+      <a href="{{ url_for('main.projects') }}">Projects</a>
+      <a href="{{ url_for('main.team') }}">Meet the Team</a>
+      <a href="{{ url_for('main.submit_idea') }}">Suggest a Project</a>
+    </nav>
+    <form class="searchbar" action="{{ url_for('main.search') }}" method="get">
+      <input type="text" name="q" placeholder="Search blogs & projects">
+      <button type="submit">Search</button>
+    </form>
+  </div>
+</header>
+
+<main class="container" style="padding:18px 0;">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="alert {{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+  <div class="container" style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+    <p style="margin:0;">© {{ 2025 }} EczemaProject</p>
+    <div style="display:flex; gap:12px; align-items:center;">
+      <a class="btn btn-outline" href="https://www.instagram.com/the.eczema.project" target="_blank" rel="noopener">Instagram</a>
+      <a class="btn btn-outline" href="{{ url_for('admin.login') }}">Admin</a>
+    </div>
+  </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Our mission: clear, caring eczema resources</h1>
+    <p>We share evidence-based guides, lived experiences, and creative projects to make eczema care feel less overwhelming.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="{{ url_for('main.eczema_info') }}">Learn about eczema</a>
+      <a class="btn btn-outline" href="https://forms.gle/bM5t7ifNZqqijeXH8" target="_blank" rel="noopener">Collaborate with us</a>
+    </div>
+  </div>
+  <img class="banner" src="{{ url_for('static', filename='images/team-banner.jpg') }}" alt="Team banner">
+</section>
+
+<section>
+  <h2 class="section-title">Latest blogs</h2>
+  <div class="grid">
+    {% for p in latest_posts %}
+      <a class="card" href="{{ url_for('main.blog_detail', post_id=p.id) }}">
+        {% if p.cover_image %}
+          <img src="{{ url_for('static', filename=p.cover_image) }}" alt="{{ p.title }}">
+        {% else %}
+          <img src="{{ url_for('static', filename='images/team-banner.jpg') }}" alt="{{ p.title }}">
+        {% endif %}
+        <h3>{{ p.title }}</h3>
+        <p class="meta">{{ p.created_at.strftime('%b %d, %Y') }}</p>
+      </a>
+    {% else %}
+      <div class="card"><p>No posts yet.</p></div>
+    {% endfor %}
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">Recent projects</h2>
+  <div class="grid">
+    {% for pr in latest_projects %}
+      <div class="card">
+        <h3>{{ pr.title }}</h3>
+        <p class="meta">{{ pr.created_at.strftime('%b %d, %Y') }}</p>
+        <p>{{ pr.description[:120] }}{% if pr.description|length > 120 %}...{% endif %}</p>
+        <a class="btn btn-outline" href="{{ url_for('static', filename=pr.file_path) }}" target="_blank">Open</a>
+      </div>
+    {% else %}
+      <div class="card"><p>No projects yet.</p></div>
+    {% endfor %}
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">Helpful resources</h2>
+  <ul>
+    <li><b>Community:</b> Follow us on Instagram for updates.</li>
+    <li><b>Suggest ideas:</b> Use our <a href="{{ url_for('main.submit_idea') }}">project suggestion form</a>.</li>
+    <li><b>Participate:</b> Fill our <a href="https://forms.gle/bM5t7ifNZqqijeXH8" target="_blank" rel="noopener">Google Form</a> to join projects.</li>
+  </ul>
+</section>
+{% endblock %}

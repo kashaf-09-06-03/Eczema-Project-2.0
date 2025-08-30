@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="section-title">New blog post</h2>
+<form method="post" enctype="multipart/form-data">
+  <div class="row">
+    <label><b>Title</b></label>
+    <input name="title" type="text" required>
+  </div>
+  <div class="row">
+    <label><b>Cover image (optional)</b></label>
+    <input name="cover" type="file" accept=".png,.jpg,.jpeg,.gif">
+  </div>
+  <div class="row">
+    <label><b>Content</b></label>
+    <textarea name="content" placeholder="Write your post (you can paste basic HTML for formatting)..." required></textarea>
+  </div>
+  <button class="btn btn-primary" type="submit">Publish</button>
+</form>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="section-title">Blog</h2>
+<div class="grid">
+  {% for p in posts %}
+    <a class="card" href="{{ url_for('main.blog_detail', post_id=p.id) }}">
+      {% if p.cover_image %}
+        <img src="{{ url_for('static', filename=p.cover_image) }}" alt="{{ p.title }}">
+      {% endif %}
+      <h3>{{ p.title }}</h3>
+      <p class="meta">{{ p.created_at.strftime('%b %d, %Y') }}</p>
+      <p>{{ p.content[:140] }}{% if p.content|length > 140 %}...{% endif %}</p>
+    </a>
+  {% else %}
+    <div class="card"><p>No posts yet.</p></div>
+  {% endfor %}
+</div>
+{% endblock %}

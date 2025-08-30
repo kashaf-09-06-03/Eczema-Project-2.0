@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="section-title">Meet the team</h2>
+<img class="banner" src="{{ url_for('static', filename='images/team-banner.jpg') }}" alt="Team banner">
+<div class="grid" style="margin-top:14px;">
+  {% for m in team %}
+  <div class="card team-card">
+    <img src="{{ url_for('static', filename='images/' + m.photo) }}" alt="{{ m.name }}">
+    <h3>{{ m.name }}</h3>
+    <p class="meta">{{ m.role }}</p>
+    <p>{{ m.bio }}</p>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

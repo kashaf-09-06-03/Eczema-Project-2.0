@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="section-title">Search results{% if q %} for “{{ q }}”{% endif %}</h2>
+
+<h3>Blogs</h3>
+<div class="grid">
+  {% for p in posts %}
+    <a class="card" href="{{ url_for('main.blog_detail', post_id=p.id) }}">
+      <h3>{{ p.title }}</h3>
+      <p class="meta">{{ p.created_at.strftime('%b %d, %Y') }}</p>
+      <p>{{ p.content[:120] }}{% if p.content|length > 120 %}...{% endif %}</p>
+    </a>
+  {% else %}
+    <div class="card"><p>No matching blog posts.</p></div>
+  {% endfor %}
+</div>
+
+<h3 class="section-title">Projects</h3>
+<div class="grid">
+  {% for pr in projects %}
+    <div class="card">
+      <h3>{{ pr.title }}</h3>
+      <p class="meta">{{ pr.created_at.strftime('%b %d, %Y') }}</p>
+      <p>{{ pr.description[:140] }}{% if pr.description|length > 140 %}...{% endif %}</p>
+      <a class="btn btn-outline" href="{{ url_for('static', filename=pr.file_path) }}" target="_blank">Open</a>
+    </div>
+  {% else %}
+    <div class="card"><p>No matching projects.</p></div>
+  {% endfor %}
+</div>
+{% endblock %}

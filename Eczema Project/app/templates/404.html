@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Page not found</h2>
+  <p>We couldn’t find that page. Try the search above or return home.</p>
+  <a class="btn btn-outline" href="{{ url_for('main.index') }}">Go home</a>
+</div>
+{% endblock %}
